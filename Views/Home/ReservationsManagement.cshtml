@@ -1,0 +1,25 @@
+﻿@model List<Appointment>
+
+<h1>All Booked Appointments</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Doctor Name</th>
+            <th>Patient Name</th>
+            <th>Appointment Date</th>
+            <th>Appointment Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.Doctor.Name</td>
+                <td>@a.PatientName</td>
+                <td>@a.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                <td>@a.AppointmentTime</td>
+            </tr>
+        }
+    </tbody>
+</table>

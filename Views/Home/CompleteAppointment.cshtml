@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Complete Appointment";
+}
+
+<h1>Complete Appointment with Doctor @ViewBag.DoctorName</h1>
+
+<!-- Error Message -->
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+}
+
+<form id="appointmentForm" asp-action="CompleteAppointment" method="post">
+    <input type="hidden" name="doctorId" value="@ViewBag.DoctorId" />
+    <div class="form-group">
+        <label for="patientName">Patient Name:</label>
+        <input type="text" class="form-control" name="patientName" required />
+    </div>
+    <div class="form-group">
+        <label for="appointmentDate">Appointment Date:</label>
+        <input type="date" class="form-control" id="appointmentDate" name="appointmentDate" min="@DateTime.Today.ToString("yyyy-MM-dd")" required>
+    </div>
+    <div class="form-group">
+        <label for="appointmentTime">Appointment Time:</label>
+        <select class="form-control" name="appointmentTime" required>
+          
+            <option value="">--Select Time Slot--</option>
+            @foreach (var slot in ViewBag.AvailableSlots)
+            {
+                <option value="@slot">@slot</option>
+            }
+
+        </select>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary" id="submitBtn">Complete Appointment</button>
+</form>
+
